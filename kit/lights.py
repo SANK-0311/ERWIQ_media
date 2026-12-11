@@ -49,7 +49,7 @@ def rig(scene, look, camera_location, target, size=4.0, power=1.0, subjects=None
             lit.objects.link(obj)
         for light in made:
             light.light_linking.receiver_collection = lit
-        pool = _area(scene, "Pool", target + up * d * 1.2 - right * d * 0.25, target,
-                     50.0 * unit * look.key, srgb(look.floor_light), size * 1.2, spread=110.0)
+        pool = _area(scene, "Pool", target + up * d * 1.2 + right * d * 0.35 + fwd * d * 0.3, target,
+                     40.0 * unit * look.key, srgb(look.floor_light), size * 4.0, spread=110.0)
         made.append(pool)
     return made

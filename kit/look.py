@@ -42,20 +42,20 @@ class Look:
     contrast: str = "AgX - Medium High Contrast"
 
 
-# Brand stories: cinematic, dark, atmospheric.
+# The main look. Brand stories: cinematic, dark, atmospheric.
 BRAND = Look("brand", backdrop=INK, floor=DEEP, edge=MEDIA, vignette=1.0, ambient=1.0,
              key=1.0, rim=1.0, fill=0.12, haze=0.55, bloom=0.5)
 
-# Technical explanation: brighter key, little haze, crisp edges, neutral grey studio.
-TECH_GREY = Look("tech_grey", backdrop="#2E3033", floor="#3A3C40", edge="#2E3033", vignette=0.0,
-                 ambient=1.0, key=1.7, rim=0.7, fill=0.45, haze=0.08, bloom=0.15,
-                 floor_light="#FFFFFF", contrast="AgX - Base Contrast")
+# Technical media on dark sections: the brand look, toned down (G-M0, 11 Dec 2026):
+# brighter key and fill, little haze, softer glow and edges.
+TECH_DARK = Look("tech_dark", backdrop=INK, floor=DEEP, edge=MEDIA, vignette=0.5, ambient=1.0,
+                 key=1.35, rim=0.8, fill=0.3, haze=0.15, bloom=0.2, line_emission=3.0)
 
-# Technical explanation, option for slots on light sections.
+# Technical media on light sections.
 TECH_LIGHT = Look("tech_light", backdrop="#E4E7EC", floor="#ECEEF2", edge="#E4E7EC", vignette=0.0,
                   ambient=0.3, key=1.3, rim=0.8, fill=0.4, haze=0.0, bloom=0.0,
                   line_core=NAVY, line_tail=BLUE, lines_dark=True, floor_light="#FFFFFF",
                   shadow_floor=True, grain=0.015,
                   contrast="AgX - Base Contrast")
 
-LOOKS = {look.name: look for look in (BRAND, TECH_GREY, TECH_LIGHT)}
+LOOKS = {look.name: look for look in (BRAND, TECH_DARK, TECH_LIGHT)}

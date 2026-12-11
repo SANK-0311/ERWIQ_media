@@ -3,6 +3,7 @@ with soft ease; closed paths for loops; never a shake or a hard stop."""
 import math
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 from . import loop
@@ -87,3 +88,32 @@ def closed(location, target, sway=0.05):
         x, y = loop.circle(ph, reach)
         return home + right * x + up * (0.5 * y), t
     return path
+
+
+def frame_coords(scene, cam, positions):
+    """Where world positions land in the frame: u from left, v from bottom (0..1), and their
+    depth in front of the camera."""
+    m = np.array(cam.matrix_world.inverted())
+    p = np.asarray(positions, dtype=float)
+    local = p @ m[:3, :3].T + m[:3, 3]
+    depth = np.maximum(-local[..., 2], 1e-6)
+    scale = cam.data.lens / cam.data.sensor_width
+    aspect = scene.render.resolution_x / scene.render.resolution_y
+    u = 0.5 + local[..., 0] / depth * scale
+    v = 0.5 + local[..., 1] / depth * scale * aspect
+    return u, v, depth
+
+
+def quiet(scene, cam, positions, area=(0.0, 0.45, 0.0, 0.5), level=0.1, soft=0.1):
+    """Brightness factor that keeps a frame area calm (where text sits): `level` inside
+    `area` = (u0, u1, v0, v1), 1 outside, with a soft edge."""
+    u, v, _ = frame_coords(scene, cam, positions)
+    u0, u1, v0, v1 = area
+
+    def inside(x, a, b):
+        lo = 1.0 if a <= 0.0 else np.clip((x - a) / soft + 0.5, 0.0, 1.0)
+        hi = 1.0 if b >= 1.0 else np.clip((b - x) / soft + 0.5, 0.0, 1.0)
+        return lo * hi
+    calm = inside(u, u0, u1) * inside(v, v0, v1)
+    calm = calm * calm * (3.0 - 2.0 * calm)
+    return 1.0 - (1.0 - level) * calm

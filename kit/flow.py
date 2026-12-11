@@ -144,6 +144,43 @@ def wing_lines(planform, section, count=1200, lead=3.0, length=10.0, step=0.03,
     return Lines(pos, speed, time * c[:, None])
 
 
+def subset(lines, keep):
+    """The lines selected by a boolean mask or index array."""
+    return Lines(lines.pos[keep], lines.speed[keep], lines.time[keep])
+
+
+def clear_of(objects, lines, clearance=0.01):
+    """Mask of the lines that never touch or enter the objects: every point stays at least
+    `clearance` outside the surface, so lines pass over and under, never through."""
+    tree = kmesh.tree(objects)
+    keep = np.ones(lines.pos.shape[0], dtype=bool)
+    for li, line in enumerate(lines.pos):
+        for p in line:
+            p = Vector(p)
+            hit, normal, _, dist = tree.find_nearest(p, clearance * 6.0)
+            if hit is not None and (dist < clearance or (p - hit).dot(normal) < 0.0):
+                keep[li] = False
+                break
+    return keep
+
+
+def emphasis(objects, lines, near=0.08, far=1.2, dim=0.3, upper=1.8, upper_reach=0.4):
+    """Per-point brightness factor: lines fade towards `dim` as they get further from the
+    objects, and are brighter (up to `upper`) just over the upper surface."""
+    tree = kmesh.tree(objects)
+    flat = lines.pos.reshape(-1, 3)
+    factor = np.empty(len(flat))
+    for i, p in enumerate(flat):
+        p = Vector(p)
+        hit, normal, _, dist = tree.find_nearest(p)
+        t = float(loop.ease((dist - near) / (far - near)))
+        w = 1.0 - (1.0 - dim) * t
+        if normal.z > 0.3 and (p - hit).dot(normal) > 0.0:
+            w *= 1.0 + (upper - 1.0) * (1.0 - float(loop.ease(dist / upper_reach)))
+        factor[i] = w
+    return factor.reshape(lines.pos.shape[:2])
+
+
 def body_lines(objects, seeds, direction=(1.0, 0.0, 0.0), length=10.0, step=0.04,
                reach=0.5, skin=0.02, floor_z=None, turn=0.35):
     """Lines that flow round any 3D body. The body's distance field steers them: within `reach`
@@ -221,14 +258,18 @@ def glow(lines, ph=0.0, period=3.0, cycles=2, base=0.12, head=0.3, tail=0.3, gai
     return np.clip(gain * envelope * (base + (1.0 - base) * pulses) * fast * weight, 0.0, 1.0)
 
 
-def build(scene, name, lines, glow_values, material, radius=0.0025):
-    """Turn lines into thin renderable tubes that carry their glow."""
+def build(scene, name, lines, glow_values, material, radius=0.0025, width=None):
+    """Turn lines into thin renderable tubes that carry their glow. `width` (0..1 per point)
+    thins lines further, e.g. far from the subject."""
     count, n, _ = lines.pos.shape
     data = bpy.data.hair_curves.new(name)
     data.add_curves([n] * count)
     data.attributes["position"].data.foreach_set("vector", lines.pos.astype(np.float32).ravel())
-    width = data.attributes.get("radius") or data.attributes.new("radius", "FLOAT", "POINT")
-    width.data.foreach_set("value", (radius * (0.35 + 0.65 * glow_values)).astype(np.float32).ravel())
+    r = radius * (0.35 + 0.65 * np.clip(glow_values, 0.0, 1.0))
+    if width is not None:
+        r = r * width
+    size = data.attributes.get("radius") or data.attributes.new("radius", "FLOAT", "POINT")
+    size.data.foreach_set("value", r.astype(np.float32).ravel())
     g = data.attributes.new("glow", "FLOAT", "POINT")
     g.data.foreach_set("value", glow_values.astype(np.float32).ravel())
     data.materials.append(material)

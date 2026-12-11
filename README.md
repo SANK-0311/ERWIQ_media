@@ -22,7 +22,7 @@ Blender 5.2 LTS, either as the Python module or the application:
 
     pip install bpy==5.2.5 numpy
     python shots/look_frame/shot.py --preview              # 960x540, quick
-    python shots/look_frame/shot.py --final --look all     # 1920x1080 Cycles stills
+    python shots/look_frame/shot.py --final --look brand   # 1920x1080 Cycles still
 
     blender -b -P shots/look_frame/shot.py -- --final
 
@@ -32,5 +32,5 @@ Each render writes a `.json` next to the picture with its render time and settin
 
 | Shot | What |
 |---|---|
-| `shots/look_frame` | Gate G-M0: the wing in the studio with flow lines, in the three looks of §4 (`brand`, `tech_grey`, `tech_light`) |
+| `shots/look_frame` | Gate G-M0: the wing in the studio with flow lines. Looks: `brand` (the main look), `tech_dark` (brand toned down, technical media on dark sections), `tech_light` (technical media on light sections) |
 | `shots/kit_check` | Quick previews of the blade row, car and city with flow lines, and a test that loops close. Not a deliverable |

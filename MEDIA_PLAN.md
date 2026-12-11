@@ -111,7 +111,7 @@ heading; the words and captions never claim a result.
 | Family | Items | Treatment |
 |---|---|---|
 | Brand stories | H-01, A-01…A-09, V-01, IN-H01, AB-H01, AB-V03 | Cinematic: dark, atmospheric, haze, slow camera |
-| Technical explanation | P-D01…D06, AB-W01…W03, AB-V01, PA-M01…M04 | Clean and precise: brighter key, little haze, crisp edges, neutral grey studio; a light studio is shown as an option at G-M0 for slots that sit on light sections |
+| Technical explanation | P-D01…D06, AB-W01…W03, AB-V01, PA-M01…M04 | Clean and precise. On dark sections: the brand look toned down (brighter key, little haze, softer glow). On light sections: the light studio. The grey studio was dropped at G-M0 (11 Dec 2026) |
 | Evidence (real work) | §10.1, §10.2 | Real geometry and labelled outputs only; plain, accurate light |
 
 ---

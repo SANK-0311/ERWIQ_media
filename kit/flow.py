@@ -265,15 +265,23 @@ def build(scene, name, lines, glow_values, material, radius=0.0025, width=None):
     data = bpy.data.hair_curves.new(name)
     data.add_curves([n] * count)
     data.attributes["position"].data.foreach_set("vector", lines.pos.astype(np.float32).ravel())
+    data.materials.append(material)
+    obj = bpy.data.objects.new(name, data)
+    obj.visible_shadow = False
+    scene.collection.objects.link(obj)
+    refresh(obj, glow_values, radius, width)
+    return obj
+
+
+def refresh(obj, glow_values, radius=0.0025, width=None):
+    """Set the glow (and the radius that follows it) of lines made by `build`: call it on
+    every frame of a film."""
+    data = obj.data
+    glow_values = np.asarray(glow_values, dtype=float)
     r = radius * (0.35 + 0.65 * np.clip(glow_values, 0.0, 1.0))
     if width is not None:
         r = r * width
     size = data.attributes.get("radius") or data.attributes.new("radius", "FLOAT", "POINT")
     size.data.foreach_set("value", r.astype(np.float32).ravel())
-    g = data.attributes.new("glow", "FLOAT", "POINT")
+    g = data.attributes.get("glow") or data.attributes.new("glow", "FLOAT", "POINT")
     g.data.foreach_set("value", glow_values.astype(np.float32).ravel())
-    data.materials.append(material)
-    obj = bpy.data.objects.new(name, data)
-    obj.visible_shadow = False
-    scene.collection.objects.link(obj)
-    return obj

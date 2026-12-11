@@ -1,7 +1,7 @@
 """The materials of the look (MEDIA_PLAN §4)."""
 import bpy
 
-from .look import GOLD_SOFT, srgb
+from .look import BLUE, GOLD_SOFT, srgb
 
 
 def _principled(name, **values):
@@ -113,3 +113,55 @@ def warm_glow(name="Warm glow", strength=2.0):
     emit.inputs["Strength"].default_value = strength
     nt.links.new(emit.outputs[0], out.inputs["Surface"])
     return mat
+
+
+def dissolvable(mat, axis="X", invert=False, grain=0.3, scale=14.0, edge=0.04, strength=3.0):
+    """Let a material form or dissolve: a surface point shows only where its place along
+    `axis` (0..1 over the object, roughened by noise) is below the returned node's value.
+    Animate that value from -0.1 (nothing) to 1.1 (all); a thin blue edge marks the front."""
+    nt = mat.node_tree
+    out = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeOutputMaterial")
+    surface = out.inputs["Surface"].links[0].from_socket
+
+    coords = nt.nodes.new("ShaderNodeTexCoord")
+    split = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(coords.outputs["Generated"], split.inputs[0])
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = scale
+    nt.links.new(coords.outputs["Generated"], noise.inputs["Vector"])
+
+    def math(op, a, b):
+        node = nt.nodes.new("ShaderNodeMath")
+        node.operation = op
+        for i, v in enumerate((a, b)):
+            if hasattr(v, "is_output"):
+                nt.links.new(v, node.inputs[i])
+            else:
+                node.inputs[i].default_value = v
+        return node.outputs[0]
+
+    place = split.outputs[axis]
+    if invert:
+        place = math("SUBTRACT", 1.0, place)
+    place = math("ADD", math("MULTIPLY", place, 1.0 - grain), math("MULTIPLY", noise.outputs["Fac"], grain))
+    reveal = nt.nodes.new("ShaderNodeValue")
+    reveal.label = "Reveal"
+    reveal.outputs[0].default_value = 1.1
+    ahead = math("SUBTRACT", reveal.outputs[0], place)          # > 0 where the surface shows
+    shown = math("GREATER_THAN", ahead, 0.0)
+    band = math("MULTIPLY", shown, math("LESS_THAN", ahead, edge))
+
+    glow = nt.nodes.new("ShaderNodeEmission")
+    glow.inputs["Color"].default_value = (*srgb(BLUE), 1.0)
+    glow.inputs["Strength"].default_value = strength
+    edged = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(band, edged.inputs[0])
+    nt.links.new(surface, edged.inputs[1])
+    nt.links.new(glow.outputs[0], edged.inputs[2])
+    clear = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(shown, mix.inputs[0])
+    nt.links.new(clear.outputs[0], mix.inputs[1])
+    nt.links.new(edged.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return reveal.outputs[0]

@@ -145,7 +145,7 @@ def wing_lines(planform, section, count=1200, lead=3.0, length=10.0, step=0.03,
 
 
 def body_lines(objects, seeds, direction=(1.0, 0.0, 0.0), length=10.0, step=0.04,
-               reach=0.5, skin=0.02, floor_z=None):
+               reach=0.5, skin=0.02, floor_z=None, turn=0.35):
     """Lines that flow round any 3D body. The body's distance field steers them: within `reach`
     of the surface the part of the motion that points into the body is removed, so lines
     slide along the surface and carry on behind it. A visual effect, not a flow solution."""
@@ -155,8 +155,9 @@ def body_lines(objects, seeds, direction=(1.0, 0.0, 0.0), length=10.0, step=0.04
     seeds = np.asarray(seeds, dtype=float)
     pos = np.empty((len(seeds), steps + 1, 3))
     speed = np.ones((len(seeds), steps + 1))
+    lift = Vector((0.0, 0.0, 1.0))
     for li, seed in enumerate(seeds):
-        p = Vector(seed)
+        p, heading = Vector(seed), u.copy()
         for i in range(steps + 1):
             pos[li, i] = p
             hit, normal, _, dist = tree.find_nearest(p)
@@ -169,13 +170,17 @@ def body_lines(objects, seeds, direction=(1.0, 0.0, 0.0), length=10.0, step=0.04
                 w = 1.0 - min(max(d / reach, 0.0), 1.0)
                 w = w * w * (3.0 - 2.0 * w)
                 v -= n * (v.dot(n) * w)
+                if v.length < 0.5:                      # head-on: slide up and over
+                    v += (lift - n * lift.dot(n)) * (0.5 - v.length)
                 if d < skin:
                     v += n * (skin - d) / skin
             if floor_z is not None and p.z < floor_z + skin:
                 v.z = max(v.z, (floor_z + skin - p.z) / skin)
             q = v.length
-            speed[li, i] = q
-            p = p + (v / q if q > 1e-6 else u) * step
+            speed[li, i] = min(q, 1.5)
+            if q > 1e-6:                                # turn gently, so lines stay smooth
+                heading = (heading * (1.0 - turn) + (v / q) * turn).normalized()
+            p = p + heading * step
     time = np.concatenate([np.zeros((len(seeds), 1)),
                            np.cumsum(step / np.maximum(speed[:, :-1], 0.15), axis=1)], axis=1)
     return Lines(pos, speed, time)

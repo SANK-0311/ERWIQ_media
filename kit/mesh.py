@@ -11,6 +11,8 @@ def make(name, verts, faces, material=None, smooth=True, sharp_edges=()):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if bm.calc_volume(signed=True) < 0.0:               # make sure "out" really is out
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
     if sharp_edges:
         bm.verts.ensure_lookup_table()
         wanted = {frozenset(e) for e in sharp_edges}

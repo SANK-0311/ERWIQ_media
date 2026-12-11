@@ -1,0 +1,13 @@
+# Renders, frames and masters never go into Git (MEDIA_PLAN §7)
+renders/
+masters/
+*.png
+*.exr
+*.jpg
+*.mov
+*.mp4
+*.blend
+*.blend1
+__pycache__/
+*.pyc
+.DS_Store

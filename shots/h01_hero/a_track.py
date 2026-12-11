@@ -5,6 +5,7 @@ along the tip vortex.
     python shots/h01_hero/a_track.py              # 960x540, 15 fps, 60 frames
     python shots/h01_hero/a_track.py --frames 1,30,60
 """
+import math
 import os
 import sys
 
@@ -21,6 +22,7 @@ from stage import Points, ramp
 ROW_CENTRE = (11.0, -2.0, 0.7)
 END_TARGET = Vector(ROW_CENTRE) + Vector((-1.2, 0.3, -0.5))   # the row ends upper right
 PULL = 1.45                                                     # and the camera eases back a little
+DIP = 2.6                     # the aim dips mid-move, so the wing leaves high, clear of the quiet area
 OFFSET = Vector(systems.WING_CAMERA) - Vector(systems.WING_TARGET)
 
 
@@ -35,8 +37,9 @@ def travelled(t, settle=1.4, steps=400):
 def path(t):
     """A slow start on the wing that grows into a steady track right, along the stream."""
     go = travelled(t)
-    target = Vector(systems.WING_TARGET).lerp(END_TARGET, go)
-    return target + OFFSET * (1.0 + (PULL - 1.0) * go), target
+    base = Vector(systems.WING_TARGET).lerp(END_TARGET, go)
+    target = base - Vector((0.0, 0.0, DIP * math.sin(math.pi * go)))
+    return base + OFFSET * (1.0 + (PULL - 1.0) * go), target
 
 
 def build(scene):
@@ -52,7 +55,7 @@ def build(scene):
     end_cam, _ = path(stage.SECONDS)
     systems.rig(scene, end_cam, ROW_CENTRE, 2.2, row.parts)
 
-    grid = Points(scene, "Wing points", wing.grid, materials.glow_lines(look, "Points"), 0.0022)
+    grid = Points(scene, "Wing points", wing.grid, materials.glow_lines(look, "Points"), 0.003)
     free = systems.Stream(scene, materials.glow_lines(look, "Free stream"))
     studio.finish(scene, look, haze_start=7.0, haze_depth=26.0)
 
@@ -62,7 +65,7 @@ def build(scene):
         scene.view_layers[0].update()
         free.show(scene, cam, t, gain=1.0 - 0.6 * ramp(t, 0.6, 1.6))
         sweep = points.reveal(wing.grid, min(t / 2.2, 1.0), axis=0, soft=0.3, hold=0.25)
-        grid.show(scene, cam, 0.85 * sweep * (1.0 - ramp(t, 1.8, 2.4)))
+        grid.show(scene, cam, 1.0 * sweep * (1.0 - ramp(t, 1.8, 2.4)))
         wing.lines.show(scene, cam, t, gain=ramp(t, 0.5, 1.6))
         wing.vortex.show(scene, cam, t, gain=ramp(t, 1.0, 2.0))
         row.lines.show(scene, cam, t, gain=ramp(t, 2.0, 3.2))

@@ -13,7 +13,13 @@
     "shadow_gamma": 1.06,
     "navy_tint": 0.22,
     "smoke_neutral": 0.35,
-    "same_as": "shots/a02_pilot/c_clean.py"
+    "same_as": "shots/a02_pilot/c_clean.py",
+    "then": {
+      "script": "scripts/a09_dusk_grade.py",
+      "gamma": 1.3,
+      "exposure": 0.86,
+      "cool_to_navy": 0.25
+    }
   },
   "crops": {
     "16x11": {
@@ -41,13 +47,14 @@
   "clean": "blades cut out per rotor, sky inpainted and towers continued behind them",
   "canvas": "native 1672x941",
   "sizes_bytes": {
-    "home-a09-loop-clean-16x11-1280x880.mp4": 1340865,
-    "home-a09-loop-clean-16x11-1280x880.webm": 1294187,
-    "home-a09-loop-clean-16x11-poster.webp": 93166,
-    "home-a09-loop-clean-4x3-960x720.mp4": 1349625,
-    "home-a09-loop-clean-4x3-960x720.webm": 1403588,
-    "home-a09-loop-clean-4x3-poster.webp": 67220
+    "home-a09-loop-clean-16x11-1280x880.mp4": 1296682,
+    "home-a09-loop-clean-16x11-1280x880.webm": 1424147,
+    "home-a09-loop-clean-16x11-poster.webp": 74072,
+    "home-a09-loop-clean-4x3-960x720.mp4": 1329973,
+    "home-a09-loop-clean-4x3-960x720.webm": 1389118,
+    "home-a09-loop-clean-4x3-poster.webp": 52578
   },
-  "frames_seconds": 147,
-  "total_seconds": 225
+  "frames_seconds": 106,
+  "total_seconds": 166,
+  "poster": "no caption chip"
 }

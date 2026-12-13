@@ -104,6 +104,7 @@ def main():
     print(sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r2.jpg")))
     print(round_3())
     print(round_4())
+    print(round_5())
 
 
 def round_3():
@@ -137,6 +138,19 @@ def round_4():
     rows = [[(a, "C  seam at 55%, 16:11"), (b, "C  seam at 60%, 16:11 (to compare)")],
             [(c, "C  seam at 55%, 4:3")]]
     return sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r4.jpg"), height=560)
+
+
+def round_5():
+    def load(name):
+        rgb = post.read(os.path.join(BASE, "masters", name + ".png"))[..., :3]
+        post.write_webp(os.path.join(BASE, "web", name + ".webp"), rgb)
+        return post.caption_chip(post.to8(rgb))
+    a = load("home-a02-pilot-c-view-r5-55-1600x1100")
+    c = load("home-a02-pilot-c-view-r5-55-4x3-1467x1100")
+    Image.fromarray(c).save(os.path.join(BASE, "check", "home-a02-pilot-c-view-r5-55-4x3.webp"),
+                            "WEBP", quality=88, method=6)
+    rows = [[(a, "C  round 5, seam at 55%, 16:11"), (c, "C  round 5, seam at 55%, 4:3")]]
+    return sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r5.jpg"), height=640)
 
 
 if __name__ == "__main__":

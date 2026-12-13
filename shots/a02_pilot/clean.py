@@ -7,6 +7,8 @@ Each mark is a small box in source pixels (5440x3072) and a method:
     clamp   light glyphs on a dark strip: each row is held to the strip's own dark level
     rubber  pseudo-lettering on a tyre: light strokes thinner than the kernel are opened away,
             leaving the rubber's own shading
+    disc    a badge in a wheel's centre cap: the round cap face (centre x, y and radius) is filled
+            from its rim and smoothed, leaving a plain cap
 """
 import cv2
 import numpy as np
@@ -25,6 +27,12 @@ MARKS = {
         ("rubber", (2915, 1760, 3075, 2290)),      # front tyre, rear sidewall
         ("rubber", (4590, 1640, 4680, 2200)),      # rear tyre, front sidewall
         ("rubber", (4640, 2090, 4920, 2190)),      # rear tyre, lower sidewall
+    ],
+    "kling-c2-closeup": [
+        ("paint", (790, 1578, 898, 1650)),         # emblem on the bonnet
+        ("disc", (2970, 2114, 31)),                # front wheel centre cap badge
+        ("disc", (4930, 1988, 17)),                # rear wheel centre cap badge (under the smoke)
+        ("paint", (4718, 1866, 4785, 1916)),       # faint glyph on the rear door
     ],
 }
 
@@ -86,7 +94,24 @@ def clamp(img, box, keep=0.25):
     return img
 
 
-METHODS = {"paint": paint, "rubber": rubber, "clamp": clamp}
+def disc(img, spec, soften=3.0):
+    cx, cy, r = spec
+    pad = r + 12
+    x0, y0 = cx - pad, cy - pad
+    part = img[y0:cy + pad, x0:cx + pad].copy()
+    mask = np.zeros(part.shape[:2], np.uint8)
+    cv2.circle(mask, (pad, pad), r, 1, -1)
+    out = np.empty_like(part)
+    for c in range(3):
+        ch8 = _to8(part[..., c])
+        out[..., c] = cv2.inpaint(ch8, mask, r, cv2.INPAINT_TELEA).astype(np.float64) / 255.0
+    out = cv2.GaussianBlur(out, (0, 0), soften)            # a plain, evenly lit cap face
+    soft = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 1.5)[..., None]
+    img[y0:cy + pad, x0:cx + pad] = part * (1 - soft) + out * soft
+    return img
+
+
+METHODS = {"paint": paint, "rubber": rubber, "clamp": clamp, "disc": disc}
 
 
 def clean(img, name):

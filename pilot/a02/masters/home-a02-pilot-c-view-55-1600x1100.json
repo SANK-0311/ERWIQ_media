@@ -1,0 +1,28 @@
+{
+  "file": "home-a02-pilot-c-view-55-1600x1100.png",
+  "source": "pilot/kling/kling-c2-closeup.png (paid Kling plan, commercial use)",
+  "seam_at_car_length": 0.55,
+  "seam_measure": "share of the car's length as seen in the frame, nose to tail",
+  "points_behind_seam": 47837,
+  "canvas_work_px": [
+    3200,
+    2400
+  ],
+  "rows_added_work_px": [
+    80,
+    513
+  ],
+  "crop_16_11_work_px": [
+    0,
+    60,
+    3200,
+    2200
+  ],
+  "four_3": "home-a02-pilot-c-view-55-4x3-1467x1100.png",
+  "models": {
+    "depth": "Depth Anything V2 Small (Apache-2.0)",
+    "mask": "IS-Net general use (Apache-2.0)"
+  },
+  "note": "Points and field are an illustration drawn from estimated depth, not a model output",
+  "seconds": 4.4
+}

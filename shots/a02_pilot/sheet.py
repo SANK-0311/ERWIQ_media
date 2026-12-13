@@ -7,6 +7,8 @@ From the 16-bit PNG masters in pilot/a02/masters/ this writes:
     pilot/a02/home-a02-pilot-contact-sheet.jpg      the 16:11 stills with the caption chip
     pilot/a02/home-a02-pilot-contact-sheet-4x3.jpg  the same stills as 4:3 centre crops
     pilot/a02/home-a02-pilot-contact-sheet-r2.jpg   round 2: B1 cleaned and B2 v2, 16:11 above, 4:3 below
+    pilot/a02/home-a02-pilot-contact-sheet-r3.jpg   round 3: Route C at the three seams, 16:11 above and
+                                                    its own 4:3 framing below (c_view.py writes both)
 
     python shots/a02_pilot/sheet.py
 """
@@ -30,6 +32,7 @@ TILES = [
     ("b2-panel-v2", "B2 v2  Route B panel"),
 ]
 ROUND_2 = [("b1-cinematic", "B1  cleaned"), ("b2-panel-v2", "B2 v2")]
+ROUND_3 = [("c-view-40", "C  seam at 40%"), ("c-view-55", "C  seam at 55%"), ("c-view-70", "C  seam at 70%")]
 INK = (11, 18, 34)
 TILE_W = 760
 GAP = 28
@@ -97,6 +100,25 @@ def main():
     rows = [[(pick[slug][0][0], f"{label}, 16:11") for slug, label in ROUND_2],
             [(pick[slug][1][0], f"{label}, 4:3 centre crop") for slug, label in ROUND_2]]
     print(sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r2.jpg")))
+    print(round_3())
+
+
+def round_3():
+    """Route C: the 4:3 version is its own framing of the taller canvas (whole car), not a
+    centre crop of the 16:11 still."""
+    wide, four = [], []
+    for slug, label in ROUND_3:
+        files = [master(slug), os.path.join(BASE, "masters", f"home-a02-pilot-{slug}-4x3-1467x1100.png")]
+        for path, row, tag in zip(files, (wide, four), ("16:11", "4:3")):
+            rgb = post.read(path)[..., :3]
+            name = os.path.splitext(os.path.basename(path))[0]
+            post.write_webp(os.path.join(BASE, "web", name + ".webp"), rgb)
+            chip = post.caption_chip(post.to8(rgb))
+            if tag == "4:3":
+                Image.fromarray(chip).save(os.path.join(BASE, "check", f"home-a02-pilot-{slug}-4x3.webp"),
+                                           "WEBP", quality=88, method=6)
+            row.append((chip, f"{label}, {tag}"))
+    return sheet_rows([wide, four], os.path.join(BASE, "home-a02-pilot-contact-sheet-r3.jpg"), height=440)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,27 @@
+{
+  "file": "home-a01-aerospace-nose-closeup-960x660.png",
+  "render_seconds": 238.7,
+  "blender": "5.2.5 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 4,
+  "resolution": [
+    3200,
+    2200
+  ],
+  "samples_max": 128,
+  "adaptive_noise_threshold": 0.009999999776482582,
+  "denoiser": "OPENIMAGEDENOISE",
+  "max_bounces": 6,
+  "motion_blur": false,
+  "view_transform": "AgX",
+  "contrast_look": "AgX - Medium High Contrast",
+  "output": "PNG 16-bit RGB",
+  "shot": "A-01 nose close-up: same camera, rendered at 2x in a window",
+  "window": [
+    0.1025,
+    0.2052,
+    0.3,
+    0.3
+  ]
+}

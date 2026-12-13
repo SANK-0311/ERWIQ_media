@@ -1,6 +1,6 @@
 {
   "file": "home-a01-aerospace-1600x1100.png",
-  "render_seconds": 613.2,
+  "render_seconds": 1035.7,
   "blender": "5.2.5 LTS",
   "engine": "CYCLES",
   "device": "CPU",
@@ -20,6 +20,6 @@
   "shot": "A-01 Aerospace & Defence still",
   "caption": "Illustration",
   "flow": "potential flow round the fuselage (slender-body sources and doublets) plus a vortex-ring lattice wing with a relaxed free wake, alpha 4 deg; streamlines traced with RK4 from an upstream rake",
-  "flow_solve_seconds": 3.5,
-  "flow_trace_seconds": 17.4
+  "flow_solve_seconds": 5.3,
+  "flow_trace_seconds": 15.0
 }

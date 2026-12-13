@@ -1,17 +1,19 @@
 """A-01: streamlines as smoke, the way a smoke-rake photo looks.
 
-Each line is a round tube with a soft edge (dense at the axis, thin at the rim, so it reads as a
-volume without a volume shader) plus a faint wide halo around it. Lines are densest at the rake
-and spread and fade downstream as smoke does. Vortex lines are thinner."""
+Each line is drawn as three nested round tubes with soft edges (a dense core, a wider diffuse
+layer and a faint outer haze), so it reads as a soft volume without a volume shader. Density
+varies slowly along each tube; lines are densest at the rake and widen and thin downstream as
+smoke does. Vortex tubes are tighter."""
 import bpy
 import numpy as np
 
 from kit.look import CORE, srgb
 
 
-def material(name, glow=0.6, lit=0.8):
+def material(name, glow=0.6, lit=0.8, falloff=1.8, wisp=0.0, wisp_scale=5.0):
     """White smoke: lit by the key, a little self-glow so it stays white in the dark tunnel; the
-    point attribute `dens` (0..1) sets how opaque it is, and the tube's edge falls off softly."""
+    point attribute `dens` (0..1) sets how opaque it is, and the tube's edge falls off softly.
+    `wisp` adds slow, uneven density along and across the tube (a noise in space)."""
     mat = bpy.data.materials.new(name)
     nt = mat.node_tree
     nt.nodes.clear()
@@ -34,8 +36,17 @@ def material(name, glow=0.6, lit=0.8):
                 node.inputs[i].default_value = v
         return node.outputs[0]
 
-    centre = m("POWER", m("SUBTRACT", 1.0, lw.outputs["Facing"]), 2.4)     # 1 on the axis, 0 at the rim
+    centre = m("POWER", m("SUBTRACT", 1.0, lw.outputs["Facing"]), falloff)   # 1 on the axis, 0 at the rim
     alpha = m("MULTIPLY", attr.outputs["Fac"], centre)
+    if wisp > 0.0:
+        coord = nt.nodes.new("ShaderNodeTexCoord")
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = wisp_scale
+        noise.inputs["Detail"].default_value = 3.0
+        noise.inputs["Roughness"].default_value = 0.55
+        nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
+        uneven = m("ADD", 1.0 - wisp, m("MULTIPLY", noise.outputs["Fac"], 2.0 * wisp), clamp=False)
+        alpha = m("MULTIPLY", alpha, uneven)
 
     diffuse = nt.nodes.new("ShaderNodeBsdfDiffuse")
     diffuse.inputs["Color"].default_value = (*[c * lit for c in srgb(CORE)], 1.0)

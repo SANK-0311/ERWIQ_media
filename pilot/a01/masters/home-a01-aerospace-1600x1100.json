@@ -1,0 +1,25 @@
+{
+  "file": "home-a01-aerospace-1600x1100.png",
+  "render_seconds": 613.2,
+  "blender": "5.2.5 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 4,
+  "resolution": [
+    1600,
+    1100
+  ],
+  "samples_max": 128,
+  "adaptive_noise_threshold": 0.009999999776482582,
+  "denoiser": "OPENIMAGEDENOISE",
+  "max_bounces": 6,
+  "motion_blur": false,
+  "view_transform": "AgX",
+  "contrast_look": "AgX - Medium High Contrast",
+  "output": "PNG 16-bit RGB",
+  "shot": "A-01 Aerospace & Defence still",
+  "caption": "Illustration",
+  "flow": "potential flow round the fuselage (slender-body sources and doublets) plus a vortex-ring lattice wing with a relaxed free wake, alpha 4 deg; streamlines traced with RK4 from an upstream rake",
+  "flow_solve_seconds": 3.5,
+  "flow_trace_seconds": 17.4
+}

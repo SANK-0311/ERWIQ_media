@@ -1,0 +1,28 @@
+{
+  "source": "pilot/kling/kling-c4-video.mp4 and kling-c4-closeup.png (paid Kling plan, commercial use)",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "source_frames": "1 to 144, wrapping to 1 (frame 0 repeats frame 1)",
+    "retime": "24 to 30 fps by optical-flow in-betweens"
+  },
+  "clean": "generator marks, bonnet emblem and centre caps removed with fixed masks (loop_clean.py)",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35
+  },
+  "camera": "static (drift under 0.05 px), not stabilised",
+  "audio": "none",
+  "sizes_bytes": {
+    "home-a02-loop-clean-16x11-1280x880.mp4": 1442219,
+    "home-a02-loop-clean-16x11-1280x880.webm": 1469469,
+    "home-a02-loop-clean-16x11-poster.webp": 80476,
+    "home-a02-loop-clean-4x3-960x720.mp4": 1431621,
+    "home-a02-loop-clean-4x3-960x720.webm": 1469848,
+    "home-a02-loop-clean-4x3-poster.webp": 59222
+  },
+  "render_seconds": 288
+}

@@ -1,0 +1,27 @@
+{
+  "file": "home-a02-pilot-b2-panel-1600x1100.png",
+  "source": "pilot/kling/kling-b2-base.png",
+  "wall_rows_added": 860,
+  "crop_px_on_extended": [
+    43,
+    0,
+    5353,
+    3680
+  ],
+  "panel_px": [
+    796,
+    394,
+    1599,
+    1018
+  ],
+  "lines": 19,
+  "steps": [
+    "plain wall continued above the car (the whole car fits the 4:3 centre)",
+    "16:11 crop",
+    "car outline by GrabCut",
+    "2D distance field",
+    "lines and soft tint inside the frame",
+    "1 px white frame"
+  ],
+  "note": "Field and lines computed here: an effect, not a flow solution"
+}

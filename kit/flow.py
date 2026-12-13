@@ -182,10 +182,12 @@ def emphasis(objects, lines, near=0.08, far=1.2, dim=0.3, upper=1.8, upper_reach
 
 
 def body_lines(objects, seeds, direction=(1.0, 0.0, 0.0), length=10.0, step=0.04,
-               reach=0.5, skin=0.02, floor_z=None, turn=0.35):
+               reach=0.5, skin=0.02, floor_z=None, turn=0.35, cling=0.0):
     """Lines that flow round any 3D body. The body's distance field steers them: within `reach`
     of the surface the part of the motion that points into the body is removed, so lines
-    slide along the surface and carry on behind it. A visual effect, not a flow solution."""
+    slide along the surface and carry on behind it. With `cling` > 0, lines near the surface
+    are also drawn towards it, so they follow a curved roof down the rear instead of leaving
+    it. A visual effect, not a flow solution."""
     tree = kmesh.tree(objects)
     u = Vector(direction).normalized()
     steps = int(round(length / step))
@@ -211,6 +213,8 @@ def body_lines(objects, seeds, direction=(1.0, 0.0, 0.0), length=10.0, step=0.04
                     v += (lift - n * lift.dot(n)) * (0.5 - v.length)
                 if d < skin:
                     v += n * (skin - d) / skin
+                elif cling > 0.0:
+                    v -= n * cling * w * min((d - skin) / reach, 1.0)
             if floor_z is not None and p.z < floor_z + skin:
                 v.z = max(v.z, (floor_z + skin - p.z) / skin)
             q = v.length
@@ -265,15 +269,23 @@ def build(scene, name, lines, glow_values, material, radius=0.0025, width=None):
     data = bpy.data.hair_curves.new(name)
     data.add_curves([n] * count)
     data.attributes["position"].data.foreach_set("vector", lines.pos.astype(np.float32).ravel())
+    data.materials.append(material)
+    obj = bpy.data.objects.new(name, data)
+    obj.visible_shadow = False
+    scene.collection.objects.link(obj)
+    refresh(obj, glow_values, radius, width)
+    return obj
+
+
+def refresh(obj, glow_values, radius=0.0025, width=None):
+    """Set the glow (and the radius that follows it) of lines made by `build`: call it on
+    every frame of a film."""
+    data = obj.data
+    glow_values = np.asarray(glow_values, dtype=float)
     r = radius * (0.35 + 0.65 * np.clip(glow_values, 0.0, 1.0))
     if width is not None:
         r = r * width
     size = data.attributes.get("radius") or data.attributes.new("radius", "FLOAT", "POINT")
     size.data.foreach_set("value", r.astype(np.float32).ravel())
-    g = data.attributes.new("glow", "FLOAT", "POINT")
+    g = data.attributes.get("glow") or data.attributes.new("glow", "FLOAT", "POINT")
     g.data.foreach_set("value", glow_values.astype(np.float32).ravel())
-    data.materials.append(material)
-    obj = bpy.data.objects.new(name, data)
-    obj.visible_shadow = False
-    scene.collection.objects.link(obj)
-    return obj

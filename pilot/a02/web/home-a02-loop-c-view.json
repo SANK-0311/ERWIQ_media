@@ -1,0 +1,38 @@
+{
+  "source": "pilot/kling/kling-c4-video.mp4 and kling-c4-closeup.png (paid Kling plan, commercial use)",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "source_frames": "1 to 144, wrapping to 1 (frame 0 repeats frame 1)",
+    "retime": "24 to 30 fps by optical-flow in-betweens"
+  },
+  "seam": {
+    "range_of_car_length": [
+      0.35,
+      0.7
+    ],
+    "easing": "cosine, out and back once per loop"
+  },
+  "shimmer": {
+    "field_brightness": 0.1,
+    "waves_per_loop": 2
+  },
+  "points_grid": 17903,
+  "points_drawn_min_max": [
+    8577,
+    15983
+  ],
+  "camera": "static (drift under 0.05 px), not stabilised",
+  "audio": "none",
+  "sizes_bytes": {
+    "home-a02-loop-c-view-16x11-1280x880.mp4": 1442829,
+    "home-a02-loop-c-view-16x11-1280x880.webm": 1468825,
+    "home-a02-loop-c-view-16x11-poster.webp": 197492,
+    "home-a02-loop-c-view-4x3-960x720.mp4": 1442283,
+    "home-a02-loop-c-view-4x3-960x720.webm": 1468020,
+    "home-a02-loop-c-view-4x3-poster.webp": 146842
+  },
+  "render_seconds": 319,
+  "note": "Points and field are an illustration drawn from estimated depth, not a model output"
+}

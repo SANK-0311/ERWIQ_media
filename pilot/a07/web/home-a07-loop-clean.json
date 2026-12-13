@@ -1,0 +1,53 @@
+{
+  "source": "pilot/sectors/a07-still.png",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "seam_max_difference": 0.0
+  },
+  "camera": "locked, from the still (no zoom, no move)",
+  "audio": "none",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35,
+    "same_as": "shots/a02_pilot/c_clean.py"
+  },
+  "crops": {
+    "16x11": {
+      "columns": [
+        228,
+        1531
+      ],
+      "canvas": [
+        1754,
+        896
+      ]
+    },
+    "4x3": {
+      "columns": [
+        302,
+        1497
+      ],
+      "canvas": [
+        1754,
+        896
+      ]
+    }
+  },
+  "motion": "light pulses travel left to right along the incoming streamlines (lines fixed); the wake behind the tall towers is advected downstream to the right with slow swirls, two staggered layers restarting three times a loop; buildings unchanged",
+  "clean": "none needed",
+  "canvas": "native 1754x896",
+  "sizes_bytes": {
+    "home-a07-loop-clean-16x11-1280x880.mp4": 1397975,
+    "home-a07-loop-clean-16x11-1280x880.webm": 1438946,
+    "home-a07-loop-clean-16x11-poster.webp": 62266,
+    "home-a07-loop-clean-4x3-960x720.mp4": 1431018,
+    "home-a07-loop-clean-4x3-960x720.webm": 1443232,
+    "home-a07-loop-clean-4x3-poster.webp": 44400
+  },
+  "frames_seconds": 211,
+  "total_seconds": 422
+}

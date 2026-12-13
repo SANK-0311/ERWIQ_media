@@ -1,0 +1,56 @@
+{
+  "source": "pilot/sectors/a01-still.png",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "seam_max_difference": 0.0
+  },
+  "camera": "locked, from the still (no zoom, no move)",
+  "audio": "none",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35,
+    "same_as": "shots/a02_pilot/c_clean.py"
+  },
+  "crops": {
+    "16x11": {
+      "columns": [
+        156,
+        1525
+      ],
+      "canvas": [
+        1672,
+        941
+      ]
+    },
+    "4x3": {
+      "columns": [
+        162,
+        1417
+      ],
+      "canvas": [
+        1672,
+        941
+      ]
+    }
+  },
+  "motion": "smoke pulses along the existing streamlines, nose to tail (brightness only, 300 px apart, 150 px/s); both wingtip vortices turn by one helix wavelength per loop",
+  "vortex_wavelengths_px": [
+    48.0,
+    63.0
+  ],
+  "clean": "garbled glyph row and marks on the fuselage filled with the surrounding weave",
+  "sizes_bytes": {
+    "home-a01-loop-clean-16x11-1280x880.mp4": 1409926,
+    "home-a01-loop-clean-16x11-1280x880.webm": 1240676,
+    "home-a01-loop-clean-16x11-poster.webp": 81414,
+    "home-a01-loop-clean-4x3-960x720.mp4": 1424625,
+    "home-a01-loop-clean-4x3-960x720.webm": 1459043,
+    "home-a01-loop-clean-4x3-poster.webp": 59058
+  },
+  "frames_seconds": 194,
+  "total_seconds": 346
+}

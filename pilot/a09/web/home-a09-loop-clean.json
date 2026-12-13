@@ -1,0 +1,53 @@
+{
+  "source": "pilot/sectors/a09-still.png",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "seam_max_difference": 0.0
+  },
+  "camera": "locked, from the still (no zoom, no move)",
+  "audio": "none",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35,
+    "same_as": "shots/a02_pilot/c_clean.py"
+  },
+  "crops": {
+    "16x11": {
+      "columns": [
+        236,
+        1605
+      ],
+      "canvas": [
+        1672,
+        941
+      ]
+    },
+    "4x3": {
+      "columns": [
+        332,
+        1587
+      ],
+      "canvas": [
+        1672,
+        941
+      ]
+    }
+  },
+  "motion": "each rotor turns clockwise about its own hub, one third of a revolution per loop, in its own rotor plane; the mist drifts left to right over the ridge; nothing else moves",
+  "clean": "blades cut out per rotor, sky inpainted and towers continued behind them",
+  "canvas": "native 1672x941",
+  "sizes_bytes": {
+    "home-a09-loop-clean-16x11-1280x880.mp4": 1329747,
+    "home-a09-loop-clean-16x11-1280x880.webm": 1320054,
+    "home-a09-loop-clean-16x11-poster.webp": 93808,
+    "home-a09-loop-clean-4x3-960x720.mp4": 1355694,
+    "home-a09-loop-clean-4x3-960x720.webm": 1415965,
+    "home-a09-loop-clean-4x3-poster.webp": 67546
+  },
+  "frames_seconds": 250,
+  "total_seconds": 387
+}

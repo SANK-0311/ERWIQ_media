@@ -1,0 +1,54 @@
+{
+  "source": "pilot/sectors/a05-still.png",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "seam_max_difference": 0.0
+  },
+  "camera": "locked, from the still (no zoom, no move)",
+  "audio": "none",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35,
+    "same_as": "shots/a02_pilot/c_clean.py"
+  },
+  "crops": {
+    "16x11": {
+      "columns": [
+        200,
+        1800
+      ],
+      "canvas": [
+        1948,
+        1100
+      ]
+    },
+    "4x3": {
+      "columns": [
+        296,
+        1763
+      ],
+      "canvas": [
+        1948,
+        1100
+      ]
+    }
+  },
+  "motion": "melt pool glow flickers (a few per cent, three slow beats); powder cone particle detail shimmers as noise streams down it (73 px/s); frozen sparks removed and 15 new sparks per loop arc out of the pool and fall under gravity, cooling as they fly",
+  "fix": "bead recoloured by its temperature along the deposition path: bright orange at the pool, dull red, then dark grey further back; shading and highlights kept",
+  "specks_removed": 618,
+  "canvas": "1948x1100 from the 5440x3072 still",
+  "sizes_bytes": {
+    "home-a05-loop-clean-16x11-1280x880.mp4": 1385015,
+    "home-a05-loop-clean-16x11-1280x880.webm": 1467357,
+    "home-a05-loop-clean-16x11-poster.webp": 120824,
+    "home-a05-loop-clean-4x3-960x720.mp4": 1417332,
+    "home-a05-loop-clean-4x3-960x720.webm": 1332297,
+    "home-a05-loop-clean-4x3-poster.webp": 92792
+  },
+  "frames_seconds": 257,
+  "total_seconds": 390
+}

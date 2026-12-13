@@ -1,0 +1,63 @@
+{
+  "source": "pilot/sectors/a06-still.png",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "seam_max_difference": 0.0
+  },
+  "camera": "locked, from the still (no zoom, no move)",
+  "audio": "none",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35,
+    "same_as": "shots/a02_pilot/c_clean.py"
+  },
+  "crops": {
+    "16x11": {
+      "columns": [
+        160,
+        1760
+      ],
+      "canvas": [
+        1948,
+        1100
+      ]
+    },
+    "4x3": {
+      "columns": [
+        226,
+        1693
+      ],
+      "canvas": [
+        1948,
+        1100
+      ]
+    }
+  },
+  "motion": "tracer particles lifted from the still flow along the tube axis with a parabolic profile (fastest on the axis, slow near the wall); each lives one loop and fades over 0.4 s at its ends; stent wires laid back on top; stent and tube still",
+  "particles": 1940,
+  "axis_dir": [
+    0.973,
+    -0.231
+  ],
+  "radius_px": [
+    206.2,
+    171.6,
+    136.9
+  ],
+  "clean": "none needed",
+  "canvas": "1948x1100 from the 5440x3072 still",
+  "sizes_bytes": {
+    "home-a06-loop-clean-16x11-1280x880.mp4": 1379660,
+    "home-a06-loop-clean-16x11-1280x880.webm": 1421034,
+    "home-a06-loop-clean-16x11-poster.webp": 119072,
+    "home-a06-loop-clean-4x3-960x720.mp4": 1397268,
+    "home-a06-loop-clean-4x3-960x720.webm": 1424681,
+    "home-a06-loop-clean-4x3-poster.webp": 92916
+  },
+  "frames_seconds": 153,
+  "total_seconds": 326
+}

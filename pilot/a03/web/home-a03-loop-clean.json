@@ -1,0 +1,53 @@
+{
+  "source": "pilot/sectors/a03-still.png",
+  "loop": {
+    "frames": 180,
+    "fps": 30,
+    "seconds": 6.0,
+    "seam_max_difference": 0.0
+  },
+  "camera": "locked, from the still (no zoom, no move)",
+  "audio": "none",
+  "grade": {
+    "black_point": 0.012,
+    "shadow_gamma": 1.06,
+    "navy_tint": 0.22,
+    "smoke_neutral": 0.35,
+    "same_as": "shots/a02_pilot/c_clean.py"
+  },
+  "crops": {
+    "16x11": {
+      "columns": [
+        220,
+        1820
+      ],
+      "canvas": [
+        1948,
+        1100
+      ]
+    },
+    "4x3": {
+      "columns": [
+        316,
+        1783
+      ],
+      "canvas": [
+        1948,
+        1100
+      ]
+    }
+  },
+  "motion": "a soft specular band sweeps along the rotor blades left to right once per loop, off the rotor at the loop point; faint haze drifts through the hall. Rotor does not turn.",
+  "clean": "none needed",
+  "canvas": "1948x1100 from the 5440x3072 still",
+  "sizes_bytes": {
+    "home-a03-loop-clean-16x11-1280x880.mp4": 1415944,
+    "home-a03-loop-clean-16x11-1280x880.webm": 1247989,
+    "home-a03-loop-clean-16x11-poster.webp": 97960,
+    "home-a03-loop-clean-4x3-960x720.mp4": 1444759,
+    "home-a03-loop-clean-4x3-960x720.webm": 1043867,
+    "home-a03-loop-clean-4x3-poster.webp": 69430
+  },
+  "frames_seconds": 249,
+  "total_seconds": 392
+}

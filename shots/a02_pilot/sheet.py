@@ -9,6 +9,8 @@ From the 16-bit PNG masters in pilot/a02/masters/ this writes:
     pilot/a02/home-a02-pilot-contact-sheet-r2.jpg   round 2: B1 cleaned and B2 v2, 16:11 above, 4:3 below
     pilot/a02/home-a02-pilot-contact-sheet-r3.jpg   round 3: Route C at the three seams, 16:11 above and
                                                     its own 4:3 framing below (c_view.py writes both)
+    pilot/a02/home-a02-pilot-contact-sheet-r4.jpg   round 4: Route C refined at 55% (16:11 and 4:3) and
+                                                    at 60% (16:11), from c_view_r4.py
 
     python shots/a02_pilot/sheet.py
 """
@@ -101,6 +103,7 @@ def main():
             [(pick[slug][1][0], f"{label}, 4:3 centre crop") for slug, label in ROUND_2]]
     print(sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r2.jpg")))
     print(round_3())
+    print(round_4())
 
 
 def round_3():
@@ -119,6 +122,21 @@ def round_3():
                                            "WEBP", quality=88, method=6)
             row.append((chip, f"{label}, {tag}"))
     return sheet_rows([wide, four], os.path.join(BASE, "home-a02-pilot-contact-sheet-r3.jpg"), height=440)
+
+
+def round_4():
+    def load(name):
+        rgb = post.read(os.path.join(BASE, "masters", name + ".png"))[..., :3]
+        post.write_webp(os.path.join(BASE, "web", name + ".webp"), rgb)
+        return post.caption_chip(post.to8(rgb))
+    a = load("home-a02-pilot-c-view-r4-55-1600x1100")
+    b = load("home-a02-pilot-c-view-r4-60-1600x1100")
+    c = load("home-a02-pilot-c-view-r4-55-4x3-1467x1100")
+    Image.fromarray(c).save(os.path.join(BASE, "check", "home-a02-pilot-c-view-r4-55-4x3.webp"),
+                            "WEBP", quality=88, method=6)
+    rows = [[(a, "C  seam at 55%, 16:11"), (b, "C  seam at 60%, 16:11 (to compare)")],
+            [(c, "C  seam at 55%, 4:3")]]
+    return sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r4.jpg"), height=560)
 
 
 if __name__ == "__main__":

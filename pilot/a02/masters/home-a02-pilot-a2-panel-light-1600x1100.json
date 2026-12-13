@@ -1,0 +1,56 @@
+{
+  "file": "home-a02-pilot-a2-panel-light-1600x1100.png",
+  "panel_px": [
+    918,
+    340,
+    1416,
+    749
+  ],
+  "floor": "light",
+  "render_seconds": 138.0,
+  "renders": {
+    "car": {
+      "file": "home-a02-pilot-a2-panel-light-car-1600x1100.png",
+      "render_seconds": 111.2,
+      "blender": "5.2.5 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "resolution": [
+        1600,
+        1100
+      ],
+      "samples_max": 128,
+      "adaptive_noise_threshold": 0.009999999776482582,
+      "denoiser": "OPENIMAGEDENOISE",
+      "max_bounces": 6,
+      "motion_blur": false,
+      "view_transform": "AgX",
+      "contrast_look": "AgX - Base Contrast",
+      "output": "PNG 16-bit RGB",
+      "shot": "A-02 pilot A2, car on the light floor"
+    },
+    "lines": {
+      "file": "home-a02-pilot-a2-panel-light-lines-1600x1100.png",
+      "render_seconds": 26.8,
+      "blender": "5.2.5 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "resolution": [
+        1600,
+        1100
+      ],
+      "samples_max": 128,
+      "adaptive_noise_threshold": 0.009999999776482582,
+      "denoiser": "OPENIMAGEDENOISE",
+      "max_bounces": 6,
+      "motion_blur": false,
+      "view_transform": "AgX",
+      "contrast_look": "AgX - Base Contrast",
+      "output": "PNG 16-bit RGB",
+      "shot": "A-02 pilot A2, panel lines (car held out)"
+    }
+  },
+  "note": "Lines from the body's distance field: an effect, not a flow solution"
+}

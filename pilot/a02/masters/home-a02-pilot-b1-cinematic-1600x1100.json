@@ -1,0 +1,15 @@
+{
+  "file": "home-a02-pilot-b1-cinematic-1600x1100.png",
+  "source": "pilot/kling/kling-b1-cinematic.png",
+  "crop_px": [
+    1024,
+    0,
+    4102,
+    2820
+  ],
+  "steps": [
+    "16:11 crop",
+    "brand grade (post.brand_grade)"
+  ],
+  "added": "nothing"
+}

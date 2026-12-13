@@ -12,7 +12,7 @@ No text, numbers, colour scales, logos, real products or people appear in any fr
 | Folder | What |
 |---|---|
 | `kit/` | Studio, lights, materials, camera, flow lines, points, loops: shared by every shot |
-| `objects/` | Wing, blade row, car, city: unbranded and invented |
+| `objects/` | Wing, blade row, car, concept car, city: unbranded and invented |
 | `shots/<id>/shot.py` | One script per picture or film |
 | `renders/`, `masters/` | Output. Never in Git |
 
@@ -34,3 +34,4 @@ Each render writes a `.json` next to the picture with its render time and settin
 |---|---|
 | `shots/look_frame` | Gate G-M0: the wing in the studio with flow lines. Looks: `brand` (the main look), `tech_dark` (brand toned down, technical media on dark sections), `tech_light` (technical media on light sections) |
 | `shots/kit_check` | Quick previews of the blade row, car and city with flow lines, and a test that loops close. Not a deliverable |
+| `shots/a02_pilot` | Pilot for Applications, Automotive (A-02): A1 concept car in a dark wind tunnel, A2 the car with a framed flow panel over its rear half (light and dark floor) in `a1_cinematic.py` and `a2_panel.py`; B1 and B2 from the generated frames in `pilot/kling/` in `b_route.py` (B2's outline, distance field and lines are computed here); web copies, 4:3 checks and contact sheets in `sheet.py`. Outputs in `pilot/a02/`: PNG masters, WebP for the web, 4:3 checks |

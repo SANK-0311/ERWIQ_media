@@ -1,0 +1,23 @@
+{
+  "file": "home-a02-pilot-a1-cinematic-1600x1100.png",
+  "render_seconds": 126.6,
+  "blender": "5.2.5 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "threads": 4,
+  "resolution": [
+    1600,
+    1100
+  ],
+  "samples_max": 128,
+  "adaptive_noise_threshold": 0.009999999776482582,
+  "denoiser": "OPENIMAGEDENOISE",
+  "max_bounces": 6,
+  "motion_blur": false,
+  "view_transform": "AgX",
+  "contrast_look": "AgX - Medium High Contrast",
+  "output": "PNG 16-bit RGB",
+  "shot": "A-02 pilot A1, Route A cinematic",
+  "caption": "Illustration",
+  "note": "Smoke lines are a distance-field effect, not a flow solution"
+}

@@ -72,13 +72,21 @@ def build(scene, name, positions, glow_values, material, radius=0.004):
     """Turn points into tiny renderable dots that carry their glow."""
     data = bpy.data.pointclouds.new(name)
     data.resize(len(positions))
-    data.attributes["position"].data.foreach_set("vector", np.asarray(positions, dtype=np.float32).ravel())
     r = data.attributes.get("radius") or data.attributes.new("radius", "FLOAT", "POINT")
     r.data.foreach_set("value", np.full(len(positions), radius, dtype=np.float32))
-    g = data.attributes.new("glow", "FLOAT", "POINT")
-    g.data.foreach_set("value", np.asarray(glow_values, dtype=np.float32))
     data.materials.append(material)
     obj = bpy.data.objects.new(name, data)
     obj.visible_shadow = False
     scene.collection.objects.link(obj)
+    refresh(obj, glow_values, positions)
     return obj
+
+
+def refresh(obj, glow_values, positions=None):
+    """Set the glow, and optionally move the points, of a cloud made by `build`: call it on
+    every frame of a film."""
+    data = obj.data
+    if positions is not None:
+        data.attributes["position"].data.foreach_set("vector", np.asarray(positions, dtype=np.float32).ravel())
+    g = data.attributes.get("glow") or data.attributes.new("glow", "FLOAT", "POINT")
+    g.data.foreach_set("value", np.asarray(glow_values, dtype=np.float32).ravel())

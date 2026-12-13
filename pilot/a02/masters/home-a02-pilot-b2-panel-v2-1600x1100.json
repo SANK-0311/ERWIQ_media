@@ -1,0 +1,34 @@
+{
+  "file": "home-a02-pilot-b2-panel-v2-1600x1100.png",
+  "source": "pilot/kling/kling-b2-base.png",
+  "cleaned": "badge-like marks and tyre lettering removed (clean.py)",
+  "added_px": {
+    "top": 1580,
+    "left": 141,
+    "right": 898
+  },
+  "crop_px_on_extended": [
+    40,
+    0,
+    6400,
+    4400
+  ],
+  "panel_px": [
+    824,
+    481,
+    1486,
+    1034
+  ],
+  "lines": 18,
+  "steps": [
+    "marks removed",
+    "plain wall and floor continued so the panel fits with a margin",
+    "16:11 crop",
+    "car outline by GrabCut",
+    "2D distance fields",
+    "surface field, lines and wake inside the frame",
+    "outside muted",
+    "1 px white frame"
+  ],
+  "note": "Field and lines computed here: an effect, not a flow solution"
+}

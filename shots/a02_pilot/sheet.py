@@ -6,6 +6,7 @@ From the 16-bit PNG masters in pilot/a02/masters/ this writes:
     pilot/a02/check/<name>-4x3.webp            the centre 4:3 crop, with the caption chip
     pilot/a02/home-a02-pilot-contact-sheet.jpg      the 16:11 stills with the caption chip
     pilot/a02/home-a02-pilot-contact-sheet-4x3.jpg  the same stills as 4:3 centre crops
+    pilot/a02/home-a02-pilot-contact-sheet-r2.jpg   round 2: B1 cleaned and B2 v2, 16:11 above, 4:3 below
 
     python shots/a02_pilot/sheet.py
 """
@@ -26,7 +27,9 @@ TILES = [
     ("a2-panel-dark", "A2  Route A panel, dark floor"),
     ("b1-cinematic", "B1  Route B cinematic"),
     ("b2-panel", "B2  Route B panel"),
+    ("b2-panel-v2", "B2 v2  Route B panel"),
 ]
+ROUND_2 = [("b1-cinematic", "B1  cleaned"), ("b2-panel-v2", "B2 v2")]
 INK = (11, 18, 34)
 TILE_W = 760
 GAP = 28
@@ -55,6 +58,26 @@ def sheet(images, path, cols=3):
     return path
 
 
+def sheet_rows(rows, path, height=520):
+    """Rows of tiles at one height each (so 16:11 and 4:3 tiles can share a sheet)."""
+    font = ImageFont.truetype(post.FONT, 18)
+    sizes = [[(int(round(height * im.shape[1] / im.shape[0])), height) for im, _ in row] for row in rows]
+    w = max(sum(sw for sw, _ in row) + GAP * (len(row) + 1) for row in sizes)
+    h = len(rows) * (height + LABEL) + (len(rows) + 1) * GAP
+    canvas = Image.new("RGB", (w, h), INK)
+    draw = ImageDraw.Draw(canvas)
+    y = GAP
+    for row, size in zip(rows, sizes):
+        x = GAP
+        for (img8, label), (sw, sh) in zip(row, size):
+            canvas.paste(Image.fromarray(img8).resize((sw, sh), Image.LANCZOS), (x, y))
+            draw.text((x, y + sh + 12), label, font=font, fill=(200, 205, 214))
+            x += sw + GAP
+        y += height + LABEL + GAP
+    canvas.save(path, "JPEG", quality=90, subsampling=0)
+    return path
+
+
 def main():
     wide, square = [], []
     for slug, label in TILES:
@@ -70,6 +93,10 @@ def main():
         square.append((crop8, label))
     print(sheet(wide, os.path.join(BASE, "home-a02-pilot-contact-sheet.jpg")))
     print(sheet(square, os.path.join(BASE, "home-a02-pilot-contact-sheet-4x3.jpg")))
+    pick = dict(zip([t[0] for t in TILES], zip(wide, square)))
+    rows = [[(pick[slug][0][0], f"{label}, 16:11") for slug, label in ROUND_2],
+            [(pick[slug][1][0], f"{label}, 4:3 centre crop") for slug, label in ROUND_2]]
+    print(sheet_rows(rows, os.path.join(BASE, "home-a02-pilot-contact-sheet-r2.jpg")))
 
 
 if __name__ == "__main__":

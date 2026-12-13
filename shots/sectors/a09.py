@@ -1,14 +1,13 @@
 """A-09 wind farm: 6 s loop from pilot/sectors/a09-still.png (1672x941), worked at native size.
 
     rotors   each rotor's blades are cut out (the spinner stays) and the sky, nacelle and tower
-             behind them filled (sky inpainted, the tower continued from below). Each rotor turns
-             about its own hub, all in the same direction (clockwise as seen), exactly one third of
-             a revolution per loop. The rotor plane is seen at an angle, so the turn is a rotation
-             in that plane: the hub and the three tips give an affine map to a round rotor, the
-             blades turn there and are mapped back. Drawn blades are not exactly 120 degrees apart
-             or the same length, so each blade turns from its own place to the next blade's place
-             and its look blends into that blade's look over the loop; at the loop point every
-             blade sits exactly where the still has one, so the loop is seamless.
+             behind them filled (sky inpainted, the tower continued from below). The rotor disc is
+             seen at an angle, so its tips lie on an ellipse around the hub: that ellipse (fitted
+             through the three tips) gives the rotor plane. Each blade is mapped into that plane,
+             turned about the hub there and projected back, so it foreshortens as it turns and the
+             rotor keeps facing the way its nacelle points. One full revolution per loop (10 rpm),
+             all rotors clockwise as seen, with a light half-frame shutter blur. Frame 0 is the
+             still, and a full turn brings every blade back to its place, so the loop is seamless.
     mist     the mist drifts slowly left to right over the ridge: its texture is advected inside the
              mist (two staggered layers, restarting in turn), the terrain and the sky never move.
     Nothing else moves.
@@ -43,26 +42,32 @@ ROTORS = [
      "tower": [(510, 614), (517, 614), (519, 760), (508, 760)],
      "nacelle": [(513, 608), (524, 608), (524, 615), (513, 615)]},
 ]
-HILLS_Y = 575.0            # far hills start about here; below it the fill follows them
 MIST_Y = 640              # mist lies below this line
 MIST_DRIFT = 9.0           # px/s, left to right
 MIST_SWIRL = 3.0           # px/s
 MIST_CYCLES = 3            # layer restarts per loop
-TURN = 120.0               # degrees per loop
-CANON = np.radians([0.0, 120.0, 240.0])
+TURN = 360.0               # degrees per loop: one revolution in 6 s (10 rpm)
+SHUTTER = 0.5              # fraction of a frame the shutter is open (motion blur)
+BLUR_STEPS = 4             # sub-frame samples across the open shutter
 
 
-def affine(hub, tips):
-    """A maps a round rotor's unit blade directions to the drawn tip vectors (least squares)."""
-    cvec = np.stack([np.cos(CANON), np.sin(CANON)], 1)          # 3x2
-    v = np.array(tips, np.float64) - np.array(hub, np.float64)   # 3x2
-    best = None
-    for perm in ([0, 1, 2], [0, 2, 1]):                         # blade order around the rotor
-        a = (v[perm].T @ cvec) / 1.5
-        err = np.linalg.norm(cvec @ a.T - v[perm])
-        if best is None or err < best[0]:
-            best = (err, a)
-    return best[1]
+def ramp(x, a, b):
+    return c.smoothstep((x - a) / (b - a))
+
+
+def rotor_plane(hub, tips):
+    """The rotor disc seen at an angle is an ellipse centred on the hub through the three tips.
+    Fit it (x' M x = 1, exact through three points) and return A = M^(-1/2): A maps the round
+    rotor plane (unit circle) onto the screen ellipse, so rotating in that plane and mapping back
+    foreshortens the blades as they turn. The ellipse is fixed, so the rotor keeps facing the way
+    its nacelle points."""
+    v = np.array(tips, np.float64) - np.array(hub, np.float64)
+    g = np.stack([v[:, 0] ** 2, 2 * v[:, 0] * v[:, 1], v[:, 1] ** 2], 1)
+    a, b, cc = np.linalg.solve(g, np.ones(3))
+    w, u = np.linalg.eigh(np.array([[a, b], [b, cc]]))
+    if (w <= 0).any():
+        raise ValueError("tips do not lie on an ellipse around the hub")
+    return u @ np.diag(1 / np.sqrt(w)) @ u.T
 
 
 def blade_polys(hub, tips, length_scale):
@@ -104,9 +109,9 @@ class Rotor:
         h, w = img.shape[:2]
         self.hub = np.array(spec["hub"], np.float64)
         tips = spec["tips"]
-        self.A = affine(self.hub, tips)
+        self.A = rotor_plane(self.hub, tips)
         self.Ai = np.linalg.inv(self.A)
-        self.dir = 1.0 if np.linalg.det(self.A) > 0 else -1.0     # clockwise on screen
+        self.dir = 1.0                                     # +angle with y down: clockwise on screen
         q = (np.array(tips) - self.hub) @ self.Ai.T
         self.phi = np.arctan2(q[:, 1], q[:, 0])
         self.r = np.hypot(q[:, 0], q[:, 1])
@@ -188,27 +193,41 @@ class Rotor:
             a = alpha * (owner == i)
             self.layers.append((sub * a[..., None]).astype(np.float32))
             self.layers[-1] = np.concatenate([self.layers[-1], a[..., None]], -1)
-        # the next blade, turning the chosen way
-        self.next = []
-        for i in range(3):
-            target = self.phi[i] + self.dir * np.radians(TURN)
-            j = int(np.argmin([abs(np.angle(np.exp(1j * (self.phi[k] - target)))) if k != i else 9
-                               for k in range(3)]))
-            dphi = np.angle(np.exp(1j * (self.phi[j] - self.phi[i])))
-            if np.sign(dphi) != self.dir:
-                dphi += self.dir * 2 * np.pi
-            self.next.append((j, dphi, self.r[j] / self.r[i]))
         lift = cv2.dilate((alpha > 0.04).astype(np.float32), np.ones((5, 5), np.uint8))
         lift = np.clip(cv2.GaussianBlur(lift, (0, 0), 1.2) * 1.5, 0, 1)
         glow = cv2.GaussianBlur(cv2.erode(sky_hole, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 2.5)
         lift = np.maximum(lift, glow) * (1 - spinner)          # the blades' soft glow in the sky goes too
         lift = lift[..., None]
         self.lift, self.bg = lift, bg
-        self.template = int(spec.get("template", 0))
         keep = cv2.GaussianBlur(spinner.astype(np.float32), (0, 0), 0.7)[..., None]
         self.spinner = (sub, keep)
+        self.template = int(spec.get("template", 0))   # the cleanest cut-out blade (clear sky behind it)
+        self.trim_root(spec, xx, yy, hx, hy)
         self.hubl = np.array([hx, hy])
         self.alpha = alpha
+
+    def trim_root(self, spec, xx, yy, hx, hy):
+        """The template blade's cut-out takes in bits of the spinner rim and nacelle edge beside its
+        root; turned, they would show as tabs. Keep only the blade itself near the hub: pixels
+        within the blade's own width around its centre line (measured further out)."""
+        i = self.template
+        tip = np.array(spec["tips"][i], np.float64)
+        u = (tip - self.hub) / np.linalg.norm(tip - self.hub)
+        n = np.array([-u[1], u[0]])
+        ax = (xx - hx) * u[0] + (yy - hy) * u[1]
+        pe = (xx - hx) * n[0] + (yy - hy) * n[1]
+        a = self.layers[i][..., 3]
+        sp = float(spec["spin"])
+        band = (a > 0.5) & (ax > 2.5 * sp) & (ax < 6 * sp)
+        if band.sum() < 20:
+            return
+        c0 = float(np.median(pe[band]))
+        hw = float(np.percentile(np.abs(pe[band] - c0), 95)) * 1.1 + 1.0
+        side = 1 - ramp(np.abs(pe - c0), hw, hw + 1.5)
+        near = 1 - ramp(ax, 2.5 * sp, 3.0 * sp)         # only near the root
+        keep = (1 - near) + near * side
+        keep *= ramp(ax, 0.5 * sp, 0.8 * sp)              # under the spinner
+        self.layers[i] = self.layers[i] * keep[..., None].astype(np.float32)
 
     def T(self, ang, scale):
         rot = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]]) * scale
@@ -217,14 +236,20 @@ class Rotor:
         return np.hstack([m, t[:, None]]).astype(np.float32)
 
     def render(self, ph, under):
-        """Lay the turned blades and the spinner over `under` (this rotor's box) at phase ph."""
+        """Lay the turned blades and the spinner over `under` (this rotor's box) at phase ph.
+        All three blades are the cleanest cut-out blade (the others cross the tower and the mist),
+        placed at the still's three blade angles in the rotor plane and turned there; one full
+        revolution per loop, so every blade is back in its place at the loop point."""
         x0, y0, x1, y1 = self.box
         size = (x1 - x0, y1 - y0)
         acc = np.zeros(self.layers[0].shape, np.float32)
-        tpl = self.layers[self.template]
-        for k in range(3):
-            m = self.T(self.dir * np.radians(TURN * (k + ph)), 1.0)
-            acc += cv2.warpAffine(tpl, m, size, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        for s in range(BLUR_STEPS):
+            t = ph + SHUTTER / c.FRAMES * (s / (BLUR_STEPS - 1) - 0.5)
+            for k in range(3):
+                m = self.T(self.phi[k] - self.phi[self.template] + self.dir * np.radians(TURN * t), 1.0)
+                acc += cv2.warpAffine(self.layers[self.template], m, size, flags=cv2.INTER_LINEAR,
+                                      borderMode=cv2.BORDER_CONSTANT)
+        acc /= BLUR_STEPS
         alpha = np.clip(acc[..., 3:], 0, 1)
         out = under * (1 - alpha) + acc[..., :3]
         sub, keep = self.spinner
@@ -295,15 +320,17 @@ def main():
             dbg = np.concatenate([r.bg * r.lift + (1 - r.lift) * img[y0:y1, x0:x1],
                                   np.repeat(r.alpha[..., None], 3, -1)], 1)
             cv2.imwrite(f"/tmp/sec/a09-r{i}.jpg", cv2.cvtColor(c.post.to8(dbg, dither=False), cv2.COLOR_RGB2BGR))
-            print(i, "dir", r.dir, "next", [(j, round(float(np.degrees(d)), 1), round(float(s), 3)) for j, d, s in r.next])
+            ax = np.linalg.svd(r.A, compute_uv=False)
+            print(i, "dir", r.dir, "blade angles in plane", np.round(np.degrees(r.phi), 1),
+                  "axis ratio", round(float(ax[1] / ax[0]), 3))
         return
     notes = {
-        "motion": "each rotor turns clockwise about its own hub, one third of a revolution per loop, in its own "
-                  "rotor plane; the mist drifts left to right over the ridge; nothing else moves",
+        "motion": "each rotor turns clockwise about its own hub in its own rotor plane (ellipse fitted "
+                  "through hub and tips), one full revolution per loop (10 rpm); the mist drifts left to right over the ridge; nothing else moves",
         "clean": "blades cut out per rotor, sky inpainted and towers continued behind them",
         "canvas": "native 1672x941",
     }
-    test = [0, 45, 90, 135] if "--test" in sys.argv else None
+    test = [0, 15, 30, 45, 179] if "--test" in sys.argv else None
     c.run(NN, frame, img.shape, CENTRES, notes, test=test)
 
 

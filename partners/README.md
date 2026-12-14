@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Source tool | ChatGPT image generation |
-| Source date | 14 Dec 2026 |
+| Source date | 14 Dec 2026 (PA-M04 replaced the same day by `pa-m04-joint-rd-v2.png`) |
 | Sources | `partners/source/pa-m0N-*.png` (1671-1672 x 941) |
 | Outputs | `partners/web/pa-m0N-*.{png,avif,webp}`, 1600 x 900 (16:9) |
 | Contact sheet | `partners/check/partners-contact-sheet.jpg` (620 px row, then full size) |
@@ -18,7 +18,7 @@ Physics and content were checked before grading and are not changed.
 | PA-M01 research | Water tunnel: dye streamlines pass a cylinder and roll up into a von Kármán vortex street | none needed | full frame |
 | PA-M02 industry | Large machined hydro turbine runner on a stand in a factory hall | garbled label on the crane hoist block painted out | full frame |
 | PA-M03 technology | A compute node half drawn out of a rack in a data hall, cool air mist | none needed | full frame |
-| PA-M04 joint R&D | Stock block, roughed bracket, optimised bracket, finished bracket on a bench | none needed | x 37..1669, margins 48 / 47 px around the four |
+| PA-M04 joint R&D | Laser beam split by a cube beam splitter on an optical research bench, optics on mounts along the beam path | none needed | full frame |
 
 ## Grade (same numbers for all four)
 
@@ -37,6 +37,6 @@ Physics and content were checked before grading and are not changed.
 | PA-M01 | 1.49 MB | 124 KB | 82 KB |
 | PA-M02 | 1.57 MB | 136 KB | 94 KB |
 | PA-M03 | 1.52 MB | 121 KB | 100 KB |
-| PA-M04 | 1.53 MB | 135 KB | 92 KB |
+| PA-M04 | 1.66 MB | 151 KB | 110 KB |
 
 AVIF and WebP at quality 86 (limit 200 KB each).

@@ -27,9 +27,10 @@ STILLS = [
     ("pa-m01-research", (0, 0, 1671)),
     ("pa-m02-industry", (0, 0, 1671)),
     ("pa-m03-technology", (0, 0, 1671)),
-    # the block and three brackets span x 85..1622: crop to 48 / 47 px margins either side
-    ("pa-m04-joint-rd", (37, 11, 1632)),
+    ("pa-m04-joint-rd", (0, 0, 1671)),
 ]
+# source file when it differs from the output name
+SOURCE = {"pa-m04-joint-rd": "pa-m04-joint-rd-v2"}    # laser bench, replaces the bracket still
 # paint-outs (x0, y0, x1, y1) in source pixels
 PAINT = {
     "pa-m02-industry": [(1607, 80, 1650, 97)],     # garbled label on the crane hoist block
@@ -169,7 +170,7 @@ def main():
     os.makedirs(CHECK, exist_ok=True)
     frames, report = [], {}
     for name, box in STILLS:
-        bgr = paint_out(read(name), PAINT.get(name))
+        bgr = paint_out(read(SOURCE.get(name, name)), PAINT.get(name))
         bgr = crop(bgr, box)
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB).astype(np.float32) / 255
         rgb = cv2.resize(rgb, (OUT_W, OUT_H), interpolation=cv2.INTER_AREA)

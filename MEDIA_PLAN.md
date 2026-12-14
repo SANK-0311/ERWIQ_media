@@ -18,7 +18,7 @@ heading; the words and captions never claim a result.
 | Waiting for your CAD or real geometry | 8 | Blender, from your files | When you send them (07 X1–X3, ON3) |
 | Optional, later | 4 | Blender, from real assets | Your call |
 | Done | 41 | Already in the templates | Wired in during the build |
-| Made in code during the build | 12 | the site build (V1–V10) | During the build |
+| Made in code | 13 | the site build (V1–V10) | During the build |
 
 ### The 28 to make
 
@@ -37,7 +37,7 @@ heading; the words and captions never claim a result.
 | 11 | V-01 | Home · Vision | Video | Blender (NASA Earth maps) | 16:9 + 9:16 | 16 s loop | M | M2 |
 | 12 | IN-H01 | Industries · hero | Video | Blender | 16:9 + 9:16 | 16 s loop | M | M2 |
 | 13 | AB-H01 | About · hero | Video | Blender | 16:9 + 4:5 | 16 s loop | M | M2 |
-| 14–19 | P-D01…D06 | Platform · physics domains | Still (loop optional) | Blender | 16:10 | still / 8 s | S each | M3 |
+| 14–19 | P-D01…D06 | Platform · physics domains | Line art, inline SVG (no film, no photo) | **Drawn in code** on the site (§9.6) | 16:10 | still | S each | **Done** (14 Dec 2026) |
 | 20–22 | AB-W01…W03 | About · Who We Are tiles | Still (loop optional) | Blender | 4:5 | still / 8 s | S each | M3 |
 | 23 | AB-V01 | About · Vision strip "Understand" | Still | Blender | 3:4 | — | S | M3 |
 | 24 | AB-V03 | About · Vision strip "Shape" | Still | Blender (A-09 scene) or AI | 3:4 | — | S | M4 |
@@ -111,7 +111,7 @@ heading; the words and captions never claim a result.
 | Family | Items | Treatment |
 |---|---|---|
 | Brand stories | H-01, A-01…A-09, V-01, IN-H01, AB-H01, AB-V03 | Cinematic: dark, atmospheric, haze, slow camera |
-| Technical explanation | P-D01…D06, AB-W01…W03, AB-V01, PA-M01…M04 | Clean and precise. On dark sections: the brand look toned down (brighter key, little haze, softer glow). On light sections: the light studio. The grey studio was dropped at G-M0 (11 Dec 2026) |
+| Technical explanation | AB-W01…W03, AB-V01, PA-M01…M04 | Clean and precise. On dark sections: the brand look toned down (brighter key, little haze, softer glow). On light sections: the light studio. The grey studio was dropped at G-M0 (11 Dec 2026) |
 | Evidence (real work) | §10.1, §10.2 | Real geometry and labelled outputs only; plain, accurate light |
 
 ---
@@ -127,15 +127,15 @@ Everything is a small Python file, run headless: `blender -b -P shots/<id>/shot.
 | `kit/lights.py` | Key, gold rim, faint fill (§4) | All |
 | `kit/materials.py` | Satin metal, graphite paint, matte models, dark glass, emissive lines, warm glow | All |
 | `kit/camera.py` | Paths (track, push, orbit, closed loops), lens, depth of field, motion blur | All |
-| `kit/flow.py` | Flow lines: exact Joukowski flow on airfoil sections (the site's own maths); surface-following flow from a distance field for 3D bodies (the Home illustration's method); vortex filaments for wingtips | H-01, A-01/02/03/07, P-D01/06, AB-H01, AB-W02, AB-V01, PA-M02 |
+| `kit/flow.py` | Flow lines: exact Joukowski flow on airfoil sections (the site's own maths); surface-following flow from a distance field for 3D bodies (the Home illustration's method); vortex filaments for wingtips | H-01, A-01/02/03/07, AB-H01, AB-W02, AB-V01, PA-M02 |
 | `kit/points.py` | Surface sampling points (what a model reads), appearing and fading | H-01, AB-H01, PA-M01 |
 | `kit/loop.py` | Makes everything periodic: light pulses travel along lines with the clip's period; rotations in whole blade pitches; 4D noise moved in a circle | All loops |
-| `objects/wing.py` | Unbranded swept wing from airfoil sections | H-01, A-01, P-D01, AB-W03, AB-V01, PA-M01 |
+| `objects/wing.py` | Unbranded swept wing from airfoil sections | H-01, A-01, AB-W03, AB-V01, PA-M01 |
 | `objects/blade_row.py` | Turbine blade row (generic profiles, arrayed) | H-01, A-03 |
-| `objects/blade_cooled.py` | One turbine blade with cooling-hole rows | P-D06, AB-H01 |
+| `objects/blade_cooled.py` | One turbine blade with cooling-hole rows | AB-H01 |
 | `objects/car.py` | Generic concept car body: smooth, no grille, no badge | H-01, A-02 |
 | `objects/city.py` | Invented city block: instanced towers, few lit windows | H-01, A-07 |
-| `objects/bracket.py`, `heatsink.py`, `coil.py`, `grain.py` | The physics-domain objects | P-D02…D05 |
+| `objects/bracket.py`, `heatsink.py`, `coil.py`, `grain.py` | The physics-domain objects | Not needed: P-D02…D05 are drawn in code (§9.6) |
 | `objects/lattice.py` | Periodic lattice part (gyroid or octet truss) | A-05, IN-H01 |
 | `objects/robot_arm.py` | Six-axis arm from primitives, neutral colours | A-08, IN-H01 |
 | `objects/turbine_wind.py`, `terrain.py` | Wind turbine, ridge, mist | A-09, AB-V03, IN-H01 |
@@ -326,19 +326,26 @@ Common to all nine:
 | Beats | 0–6 s: drifting flow lines, a sparse lattice of points and a warm glow, scattered. 6–11 s: they settle onto a turbine blade: the points become its surface, the lines wrap it, the glow sits on the leading edge. 11–16 s: it holds, then dissolves back into the field |
 | Caption · alt | "Illustration" · "Illustration: flow lines, points and heat settling into a turbine blade." |
 
-### 9.6 P-D01…D06 — Platform physics-domain tiles
+### 9.6 P-D01…D06 — Platform physics-domain tiles (drawn in code)
 
-Common: 16:10, still 1600×1000 (AVIF/WebP ≤ 200 KB) by default; an 8 s loop (≤ 1.5 MB, plays only in view) only if
-you want motion (07 B6). Dark studio, faint unscaled glows, no colour bars, numbers or text. Caption "Illustration".
+**Owner, 14 Dec 2026:** the six tiles are precise line art calculated from closed-form physics, so the page reads as
+computational physics, not hardware. The photo set made for Platform is **parked, unused**, in
+`ERWIQ_media/platform/parked/`. The Blender recipes that stood here (wing, bracket, heat sink, coil, polished grains,
+cooled blade) are dropped.
 
-| ID | Domain | Blender recipe |
-|---|---|---|
-| P-D01 | Fluid Mechanics | `wing.py` section; flow lines from exact Joukowski flow; light pulses along the lines |
-| P-D02 | Solid Mechanics | `bracket.py`: machined aluminium L-bracket bolted to a dark plate; bends slightly under a load pin (exaggerated a few mm); a soft highlight slides along the bend |
-| P-D03 | Thermodynamics & Heat Transfer | `heatsink.py`: finned heat sink; warm glow at the base; rising air as refractive shimmer |
-| P-D04 | Electromagnetics | `coil.py`: copper coil round a dark core; field lines of a magnetic dipole (analytic) as faint blue loops; brightness breathes once per loop |
-| P-D05 | Materials Science | `grain.py`: polished metal macro, grains as a Voronoi pattern with anisotropic sheen; a slow light sweep reveals them |
-| P-D06 | Multiphysics Systems | `blade_cooled.py`: turbine blade with cooling-hole rows; faint flow over it, cool streaks out of the holes, warm glow on the leading edge |
+Common: 16:10 inline SVG (320 × 200 units), drawn at build, no JavaScript, 8 kB or less each. One gold accent per
+drawing; no letters, numbers, legends or colour scales, only arrows and the dot and cross of the wires. Caption
+"Illustration". Code: `src/lib/physics/` (one file per drawing) through `DomainDrawing.astro`; the physics is held by
+`tests/unit/domain-physics.test.ts`.
+
+| ID | Domain | What is drawn | In gold |
+|---|---|---|---|
+| P-D01 | Fluid Mechanics | Potential flow past a spinning cylinder (uniform stream, doublet, clockwise vortex, Γ/(4πUa) = 0.5); streamlines at equal steps of the stream function | The two stagnation points, at −30° and −150° |
+| P-D02 | Solid Mechanics | Kirsch's plate with a circular hole under horizontal tension; the two families of principal stress trajectories | The two points where the hoop stress is three times the pull |
+| P-D03 | Thermodynamics & Heat Transfer | Laplace's equation in a rectangular plate with a hot top edge (Fourier series); isotherms at equal steps, heat-flow lines from the harmonic conjugate | The hot edge |
+| P-D04 | Electromagnetics | Two long parallel wires with opposite currents; field lines as contours of ln(r₂/r₁) at equal steps | The wire whose current comes towards the eye |
+| P-D05 | Materials Science | Polycrystal grains: Voronoi cells from a fixed seed, relaxed twice, hatched along each grain's own direction | One grain |
+| P-D06 | Multiphysics Systems | A thick-walled tube with a hot bore in cross flow: potential flow outside; in the wall the exact conduction solution for a surface colder on the upstream side (T = T̄ + ε cos θ), so the isotherms are closed rings shifted downstream, with heat-flow ticks square to them | The bore; the isotherms in gold-soft |
 
 ### 9.7 About tiles and panels
 
@@ -406,7 +413,7 @@ All kind B: real geometry only; flow only if it is your real, labelled result; p
 | Ongoing pages | ON-H01 wing-store render, ON-H02 propeller render | 2 | — |
 | 404 | NF-H01 live flow | 1 | — |
 
-### 10.4 Made in code during the build (12)
+### 10.4 Made in code (13)
 
 | Item | Page | Prompt |
 |---|---|---|
@@ -422,6 +429,7 @@ All kind B: real geometry only; flow only if it is your real, labelled result; p
 | Glass discs sliding together | Partners | V6 |
 | Mach field sweeping in | Transonic Airfoil | V8 |
 | Open Graph pictures (S-01) | All | V10 |
+| The six physics-domain drawings, P-D01…D06 (§9.6) | Platform | 14 Dec 2026 |
 
 ---
 
@@ -432,7 +440,7 @@ All kind B: real geometry only; flow only if it is your real, labelled result; p
 | M0 Set-up | Blender and ffmpeg on the Mac; `ERWIQ_media` repo; the kit (§5); one "look frame" still in the studio | Standard model · high | **G-M0:** you approve the look frame |
 | M1 Hero | Three 4 s directions → your pick → full 16 s desktop and phone → final | Strongest model · high | **G-M1:** you, plus a craft review side by side with scale.com and PhysicsX |
 | M2 Films and studio loops | IN-H01, AB-H01, V-01, A-02…A-06, A-08 | Standard model · high | G-M2: you |
-| M3 Stills | P-D01…D06, AB-W01…W03, AB-V01, PA-M01…M04 | Standard model · medium | G-M3: you |
+| M3 Stills | AB-W01…W03, AB-V01, PA-M01…M04 | Standard model · medium | G-M3: you |
 | M4 Outdoor shots | A-01, A-07, A-09, AB-V03: Blender first, free AI tests, a paid month only if needed | Standard model · high | G-M4: you pick Blender or AI per shot |
 | M5 Post | `erwiq.cube` on everything; encodes, phone versions, posters, sizes (§8) | Standard model · medium | Sizes within §8 |
 | M6 Into the site | A prompt (written then) wires every file into its slot, replaces the stand-ins, records each in `src/data/media.ts`, checks budgets | Standard model · medium | Craft review (CR) of the pages with media |
@@ -463,5 +471,5 @@ The prompts for M0–M6 are written when production starts, in the same form as 
 | # | Question | Default |
 |---|---|---|
 | B5 | The hero video (about 3 MB) is more than the 1.0 MB "before scrolling" budget of PLAN §12.5 | The poster counts in the budget; the video starts once the page is idle, and not with Save-Data on or on slow connections |
-| B6 | Platform domain tiles: stills or loops | Stills; loops only if you want motion |
+| B6 | Platform domain tiles: stills or loops | **Decided (owner, 14 Dec 2026):** stills, drawn in code from closed-form physics (§9.6); no loops |
 | B7 | PA-M01 brief mentions equations, but no text may appear on screen | No equations; the objects carry the idea |

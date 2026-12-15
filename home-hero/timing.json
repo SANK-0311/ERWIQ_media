@@ -1,0 +1,58 @@
+{
+  "film": "H-01",
+  "fps": 24,
+  "length": 17.6,
+  "file_frames": 423,
+  "file_length": 17.625,
+  "fade_in": [
+    0.0,
+    0.8
+  ],
+  "fade_out": [
+    16.6,
+    17.6
+  ],
+  "crossfade": 0.6,
+  "shots": [
+    {
+      "shot": 1,
+      "name": "city",
+      "start": 0.0,
+      "end": 4.0,
+      "full_from": 0.8,
+      "full_to": 3.4
+    },
+    {
+      "shot": 2,
+      "name": "airliner",
+      "start": 3.4,
+      "end": 7.4,
+      "full_from": 4.0,
+      "full_to": 6.8
+    },
+    {
+      "shot": 3,
+      "name": "towers",
+      "start": 6.8,
+      "end": 10.8,
+      "full_from": 7.4,
+      "full_to": 10.2
+    },
+    {
+      "shot": 4,
+      "name": "dam",
+      "start": 10.2,
+      "end": 14.2,
+      "full_from": 10.8,
+      "full_to": 13.6
+    },
+    {
+      "shot": 5,
+      "name": "wind",
+      "start": 13.6,
+      "end": 17.6,
+      "full_from": 14.2,
+      "full_to": 16.6
+    }
+  ]
+}
